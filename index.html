@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marks Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Marks Calculator</h1>
+    <p class="lead">Add subjects, enter obtained marks and max marks, then click <strong>Calculate</strong>.</p>
+
+    <div class="controls">
+      <button id="addRow">+ Add Subject</button>
+      <button id="calcBtn">Calculate</button>
+      <button id="exportBtn">Export CSV</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <form id="marksForm" class="marks-table" onsubmit="return false;">
+      <div class="table-head">
+        <div>Subject</div>
+        <div>Obtained</div>
+        <div>Max</div>
+        <div></div>
+      </div>
+
+      <div id="rowsContainer"></div>
+    </form>
+
+    <section class="results" id="results" aria-live="polite">
+      <h2>Results</h2>
+      <p id="summary">No calculation yet.</p>
+      <ul id="breakdown"></ul>
+    </section>
+
+    <footer class="footnote">
+      <small>Grades: A &ge; 90, B &ge; 75, C &ge; 60, D &ge; 50, E &ge; 35, F &lt; 35 (Fail).</small>
+    </footer>
+  </main>
+
+  <template id="rowTpl">
+    <div class="row">
+      <input type="text" class="subject" placeholder="Subject name" value="">
+      <input type="number" class="obtained" min="0" placeholder="0" inputmode="numeric">
+      <input type="number" class="max" min="1" placeholder="100" inputmode="numeric" value="100">
+      <div class="row-actions">
+        <button class="remove" title="Remove subject" type="button">✕</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
